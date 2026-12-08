@@ -67,6 +67,7 @@ ENTRY = (
 )
 
 DEFAULT_DEST = "/output/entry.txt"
+MAX_CHARS = 1000  # the gate: /output/entry.txt must be 1-1000 characters
 
 
 def write_entry(dest=DEFAULT_DEST):
@@ -80,8 +81,11 @@ def write_entry(dest=DEFAULT_DEST):
 def self_test(dest=DEFAULT_DEST):
     errors = []
     data = ENTRY.encode("utf-8")
-    if not (1 <= len(ENTRY) <= 1000):
-        errors.append("pick is %d chars, outside 1-1000" % len(ENTRY))
+    if not (1 <= len(ENTRY) <= MAX_CHARS):
+        errors.append("pick is %d chars, outside 1-%d" % (len(ENTRY), MAX_CHARS))
+    if "\n" in ENTRY:
+        errors.append("pick is not a single paragraph (the pick is one "
+                      "paste-ready block, no line breaks)")
     if len(data) != 996:
         errors.append("pick is %d bytes, expected 996" % len(data))
     if not ENTRY.strip():
